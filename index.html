@@ -1,0 +1,2171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI投诉助手原型 V4｜协会品牌与界面优化</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="AI投诉助手原型 V4" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;AI投诉助手原型 V4｜协会品牌与界面优化&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0;background:#eef3f8!important}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;ai-complaint-v2&quot;&gt;
+  &lt;div class=&quot;device-stage&quot;&gt;
+    &lt;section class=&quot;card device-card&quot; aria-label=&quot;AI投诉助手 iPhone 17 Pro 交互原型&quot;&gt;
+      &lt;div class=&quot;brand-bar&quot;&gt;
+        &lt;span class=&quot;brand-symbol&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;landmark&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+        &lt;span class=&quot;brand-copy&quot;&gt;&lt;strong&gt;深圳市房地产中介协会&lt;/strong&gt;&lt;span&gt;房地产交易投诉服务&lt;/span&gt;&lt;/span&gt;
+        &lt;span class=&quot;demo-label&quot;&gt;功能演示&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;header class=&quot;product-header&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-ghost header-back&quot; data-action=&quot;back&quot; aria-label=&quot;返回&quot; hidden&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;div class=&quot;header-copy&quot;&gt;
+          &lt;div class=&quot;text-small text-muted&quot; id=&quot;header-eyebrow&quot;&gt;深圳房地产行业服务&lt;/div&gt;
+          &lt;h2 id=&quot;header-title&quot;&gt;AI投诉助手&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;span class=&quot;viz-badge&quot; id=&quot;header-state&quot;&gt;演示版&lt;/span&gt;
+      &lt;/header&gt;
+      &lt;main class=&quot;phone-main&quot; id=&quot;phone-main&quot; aria-live=&quot;polite&quot;&gt;&lt;/main&gt;
+      &lt;nav class=&quot;tab-bar&quot; aria-label=&quot;主要功能&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-ghost tab-action&quot; data-nav=&quot;home&quot; aria-label=&quot;AI投诉&quot;&gt;&lt;i data-lucide=&quot;message-circle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span&gt;AI投诉&lt;/span&gt;&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-ghost tab-action&quot; data-nav=&quot;records&quot; aria-label=&quot;我的投诉&quot;&gt;&lt;i data-lucide=&quot;folder-clock&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span&gt;我的投诉&lt;/span&gt;&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-ghost tab-action&quot; data-nav=&quot;profile&quot; aria-label=&quot;我的&quot;&gt;&lt;i data-lucide=&quot;user-round&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span&gt;我的&lt;/span&gt;&lt;/button&gt;
+      &lt;/nav&gt;
+      &lt;div class=&quot;home-indicator&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  #ai-complaint-v2 {
+    width: 100%;
+    color: var(--foreground);
+  }
+  #ai-complaint-v2 .device-stage {
+    width: min(100%, 402px);
+    margin: 0 auto;
+  }
+  #ai-complaint-v2 .device-card {
+    aspect-ratio: 402 / 874;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    align-content: stretch;
+  }
+  #ai-complaint-v2 .product-header,
+  #ai-complaint-v2 .screen-title-row,
+  #ai-complaint-v2 .between,
+  #ai-complaint-v2 .field-row,
+  #ai-complaint-v2 .evidence-row,
+  #ai-complaint-v2 .record-top,
+  #ai-complaint-v2 .record-bottom,
+  #ai-complaint-v2 .voice-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #ai-complaint-v2 .product-header {
+    min-height: 68px;
+    padding: 10px 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  #ai-complaint-v2 .header-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  #ai-complaint-v2 .header-copy h2,
+  #ai-complaint-v2 .screen h3,
+  #ai-complaint-v2 .screen p {
+    margin-top: 0;
+  }
+  #ai-complaint-v2 .header-copy h2 {
+    margin-bottom: 0;
+  }
+  #ai-complaint-v2 .header-back[hidden] {
+    display: none;
+  }
+  #ai-complaint-v2 .phone-main {
+    min-height: 0;
+    display: grid;
+    align-content: start;
+  }
+  #ai-complaint-v2 .screen {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 18px 0 16px;
+  }
+  #ai-complaint-v2 .screen.compact {
+    gap: 10px;
+  }
+  #ai-complaint-v2 .screen-title-row {
+    align-items: flex-start;
+  }
+  #ai-complaint-v2 .screen-title-row h3 {
+    margin-bottom: 4px;
+  }
+  #ai-complaint-v2 .hero-mark {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  #ai-complaint-v2 .hero-mark svg {
+    width: 24px;
+    height: 24px;
+  }
+  #ai-complaint-v2 .hero-copy {
+    padding: 8px 0 4px;
+  }
+  #ai-complaint-v2 .hero-copy h3 {
+    margin-bottom: 8px;
+  }
+  #ai-complaint-v2 .input-capabilities,
+  #ai-complaint-v2 .tag-row,
+  #ai-complaint-v2 .action-row,
+  #ai-complaint-v2 .segment-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #ai-complaint-v2 .action-row .btn {
+    flex: 1 1 140px;
+  }
+  #ai-complaint-v2 .quick-entry,
+  #ai-complaint-v2 .notice-strip,
+  #ai-complaint-v2 .ai-summary,
+  #ai-complaint-v2 .voice-panel {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  #ai-complaint-v2 .quick-entry h3,
+  #ai-complaint-v2 .notice-strip p,
+  #ai-complaint-v2 .ai-summary p,
+  #ai-complaint-v2 .voice-panel p {
+    margin-bottom: 6px;
+  }
+  #ai-complaint-v2 .voice-audio {
+    width: 100%;
+    height: 36px;
+  }
+  #ai-complaint-v2 .message-stack {
+    display: grid;
+    gap: 12px;
+  }
+  #ai-complaint-v2 .message {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  #ai-complaint-v2 .message.user {
+    margin-left: 32px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  #ai-complaint-v2 .message.user p {
+    max-height: 76px;
+    overflow: auto;
+  }
+  #ai-complaint-v2 .message p:last-child {
+    margin-bottom: 0;
+  }
+  #ai-complaint-v2 .classification-card {
+    display: grid;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--primary) 7%, transparent);
+  }
+  #ai-complaint-v2 .classification-head,
+  #ai-complaint-v2 .classification-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #ai-complaint-v2 .classification-score {
+    color: var(--primary);
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  #ai-complaint-v2 .classification-basis {
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  #ai-complaint-v2 .voice-stage {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 24px 0 12px;
+  }
+  #ai-complaint-v2 .voice-button {
+    width: 92px;
+    height: 92px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    cursor: pointer;
+  }
+  #ai-complaint-v2 .voice-button svg {
+    width: 32px;
+    height: 32px;
+  }
+  #ai-complaint-v2 .voice-button.is-listening {
+    background: var(--destructive);
+  }
+  #ai-complaint-v2 .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 42px;
+  }
+  #ai-complaint-v2 .waveform span {
+    width: 4px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--viz-series-1);
+  }
+  #ai-complaint-v2 .waveform.is-active span {
+    animation: voice-wave 900ms ease-in-out infinite alternate;
+  }
+  #ai-complaint-v2 .waveform span:nth-child(2),
+  #ai-complaint-v2 .waveform span:nth-child(6) { animation-delay: 100ms; }
+  #ai-complaint-v2 .waveform span:nth-child(3),
+  #ai-complaint-v2 .waveform span:nth-child(5) { animation-delay: 200ms; }
+  #ai-complaint-v2 .waveform span:nth-child(4) { animation-delay: 300ms; }
+  @keyframes voice-wave {
+    from { height: 10px; }
+    to { height: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ai-complaint-v2 .waveform.is-active span { animation: none; }
+  }
+  #ai-complaint-v2 .field-list,
+  #ai-complaint-v2 .evidence-list,
+  #ai-complaint-v2 .record-list,
+  #ai-complaint-v2 .timeline,
+  #ai-complaint-v2 .archive-list,
+  #ai-complaint-v2 .processing-list {
+    display: grid;
+    gap: 0;
+  }
+  #ai-complaint-v2 .field-row,
+  #ai-complaint-v2 .evidence-row,
+  #ai-complaint-v2 .archive-item,
+  #ai-complaint-v2 .processing-row {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #ai-complaint-v2 .field-row:last-child,
+  #ai-complaint-v2 .evidence-row:last-child,
+  #ai-complaint-v2 .archive-item:last-child,
+  #ai-complaint-v2 .processing-row:last-child {
+    border-bottom: 0;
+  }
+  #ai-complaint-v2 .field-value {
+    max-width: 58%;
+    text-align: right;
+  }
+  #ai-complaint-v2 .source-text {
+    display: block;
+    margin-top: 2px;
+  }
+  #ai-complaint-v2 .processing-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+  #ai-complaint-v2 .status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--viz-series-2);
+  }
+  #ai-complaint-v2 .progress-track {
+    height: 6px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--muted);
+  }
+  #ai-complaint-v2 .progress-track span {
+    display: block;
+    height: 100%;
+    width: var(--progress);
+    background: var(--viz-series-1);
+  }
+  #ai-complaint-v2 .record-button {
+    width: 100%;
+    text-align: left;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #ai-complaint-v2 .record-button:last-child {
+    border-bottom: 0;
+  }
+  #ai-complaint-v2 .record-title {
+    display: block;
+    margin: 7px 0 5px;
+  }
+  #ai-complaint-v2 .record-index {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+  }
+  #ai-complaint-v2 .archive-cover {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--primary) 7%, transparent);
+  }
+  #ai-complaint-v2 .archive-number {
+    font-size: 17px;
+    letter-spacing: .02em;
+  }
+  #ai-complaint-v2 .timeline-item {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+  #ai-complaint-v2 .timeline-marker {
+    display: grid;
+    justify-items: center;
+  }
+  #ai-complaint-v2 .timeline-marker::before {
+    content: &quot;&quot;;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--viz-series-1);
+    margin-top: 5px;
+  }
+  #ai-complaint-v2 .timeline-item:not(:last-child) .timeline-marker::after {
+    content: &quot;&quot;;
+    width: 1px;
+    flex: 1;
+    margin-top: 4px;
+    background: var(--border);
+  }
+  #ai-complaint-v2 .timeline-item.future .timeline-marker::before {
+    background: var(--muted-foreground);
+  }
+  #ai-complaint-v2 .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  #ai-complaint-v2 .tab-action {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+  }
+  #ai-complaint-v2 .tab-action.is-selected {
+    color: var(--primary);
+  }
+  #ai-complaint-v2 .home-indicator {
+    width: 118px;
+    height: 5px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: var(--foreground);
+  }
+  #ai-complaint-v2 .result-mark {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 24px 0 8px;
+    text-align: center;
+  }
+  #ai-complaint-v2 .result-mark svg {
+    width: 42px;
+    height: 42px;
+    color: var(--viz-series-2);
+  }
+
+  /* V4：协会品牌、统一栅格与演示场景视觉规范 */
+  #ai-complaint-v2 {
+    color-scheme: light;
+    --background: #eef3f8;
+    --foreground: #172033;
+    --card: #ffffff;
+    --card-foreground: #172033;
+    --primary: #0b5cad;
+    --primary-foreground: #ffffff;
+    --muted: #eef3f7;
+    --muted-foreground: #667085;
+    --accent: #e9f3ff;
+    --accent-foreground: #0b5cad;
+    --destructive: #c2413b;
+    --border: #dde5ee;
+    --ring: #0b5cad;
+    width: 100%;
+    background: #eef3f8;
+    color: #172033;
+    font-family: -apple-system, BlinkMacSystemFont, &quot;SF Pro Text&quot;, &quot;PingFang SC&quot;, &quot;Microsoft YaHei&quot;, sans-serif;
+  }
+  #ai-complaint-v2 .device-stage {
+    width: min(100%, 402px, calc(100dvh * .45995));
+    padding: 0;
+  }
+  #ai-complaint-v2 .device-card {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #dbe4ee;
+    border-radius: 24px;
+    background: #f6f8fb;
+    box-shadow: 0 18px 50px rgb(27 50 77 / 12%);
+  }
+  #ai-complaint-v2 .brand-bar {
+    min-height: 54px;
+    display: grid;
+    grid-template-columns: 36px minmax(0,1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    color: #ffffff;
+    background: linear-gradient(135deg,#084b91,#0b68bd);
+  }
+  #ai-complaint-v2 .brand-symbol {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 16%);
+  }
+  #ai-complaint-v2 .brand-symbol svg {
+    width: 19px;
+    height: 19px;
+  }
+  #ai-complaint-v2 .brand-copy {
+    min-width: 0;
+    display: grid;
+    gap: 1px;
+    line-height: 1.25;
+  }
+  #ai-complaint-v2 .brand-copy strong {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #ai-complaint-v2 .brand-copy span {
+    font-size: 10px;
+    color: rgb(255 255 255 / 72%);
+  }
+  #ai-complaint-v2 .demo-label {
+    padding: 3px 7px;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 999px;
+    font-size: 10px;
+    color: rgb(255 255 255 / 88%);
+    white-space: nowrap;
+  }
+  #ai-complaint-v2 .product-header {
+    min-height: 62px;
+    display: grid;
+    grid-template-columns: 76px minmax(0,1fr) 76px;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-bottom: 1px solid #e3e9f0;
+    background: #ffffff;
+  }
+  #ai-complaint-v2 .header-back {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    justify-self: start;
+    padding: 0;
+    border-radius: 11px;
+  }
+  #ai-complaint-v2 .header-back[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+  #ai-complaint-v2 .header-copy {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    text-align: center;
+  }
+  #ai-complaint-v2 .header-copy h2 {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 18px;
+    font-weight: 680;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #ai-complaint-v2 #header-eyebrow {
+    max-width: 100%;
+    overflow: hidden;
+    color: #7a8596;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #ai-complaint-v2 #header-state {
+    justify-self: end;
+    max-width: 76px;
+    overflow: hidden;
+    padding: 4px 8px;
+    border: 0;
+    background: #eaf3fd;
+    color: #0b5cad;
+    font-size: 10px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #ai-complaint-v2 .phone-main {
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f6f8fb;
+    scrollbar-width: thin;
+  }
+  #ai-complaint-v2 .screen {
+    gap: 14px;
+    padding: 18px 20px 24px;
+  }
+  #ai-complaint-v2 .screen.compact {
+    gap: 12px;
+  }
+  #ai-complaint-v2 .screen-title-row h3,
+  #ai-complaint-v2 .hero-copy h3 {
+    color: #172033;
+    font-size: 20px;
+    font-weight: 680;
+    line-height: 1.35;
+  }
+  #ai-complaint-v2 .screen-title-row p,
+  #ai-complaint-v2 .hero-copy p {
+    color: #667085;
+    line-height: 1.55;
+  }
+  #ai-complaint-v2 .hero-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    box-shadow: 0 8px 18px rgb(11 92 173 / 18%);
+  }
+  #ai-complaint-v2 .btn {
+    min-height: 44px;
+    border-radius: 12px;
+    font-weight: 620;
+  }
+  #ai-complaint-v2 .btn-primary {
+    border-color: #0b5cad;
+    background: #0b5cad;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgb(11 92 173 / 16%);
+  }
+  #ai-complaint-v2 .input-capabilities .viz-badge,
+  #ai-complaint-v2 .tag-row .viz-badge {
+    padding: 5px 9px;
+    border: 1px solid #d9e6f4;
+    background: #ffffff;
+    color: #35506d;
+  }
+  #ai-complaint-v2 .quick-entry,
+  #ai-complaint-v2 .notice-strip,
+  #ai-complaint-v2 .ai-summary,
+  #ai-complaint-v2 .voice-panel {
+    padding: 12px 14px;
+    border: 1px solid #dfe7ef;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+  #ai-complaint-v2 .quick-entry {
+    box-shadow: 0 6px 18px rgb(27 50 77 / 5%);
+  }
+  #ai-complaint-v2 .field-list,
+  #ai-complaint-v2 .evidence-list,
+  #ai-complaint-v2 .record-list,
+  #ai-complaint-v2 .timeline,
+  #ai-complaint-v2 .archive-list,
+  #ai-complaint-v2 .processing-list {
+    padding: 0 14px;
+    overflow: hidden;
+    border: 1px solid #dfe7ef;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+  #ai-complaint-v2 .field-row,
+  #ai-complaint-v2 .evidence-row,
+  #ai-complaint-v2 .archive-item,
+  #ai-complaint-v2 .processing-row {
+    min-height: 46px;
+    padding: 11px 0;
+  }
+  #ai-complaint-v2 .classification-card,
+  #ai-complaint-v2 .archive-cover {
+    border-color: #cfe0f2;
+    background: #edf6ff;
+  }
+  #ai-complaint-v2 .classification-score {
+    display: grid;
+    justify-items: end;
+    gap: 1px;
+    line-height: 1.2;
+  }
+  #ai-complaint-v2 .message {
+    padding: 10px 12px;
+    border: 1px solid #dfe7ef;
+    background: #ffffff;
+  }
+  #ai-complaint-v2 .message.user {
+    border-color: #0b5cad;
+    background: #0b5cad;
+  }
+  #ai-complaint-v2 .message.user p {
+    max-height: none;
+    overflow: visible;
+  }
+  #ai-complaint-v2 .message.user p:first-child {
+    max-height: 62px;
+    overflow: auto;
+  }
+  #ai-complaint-v2 .message-stack {
+    gap: 8px;
+  }
+  #ai-complaint-v2 .classification-card {
+    gap: 7px;
+    padding: 10px 12px;
+  }
+  #ai-complaint-v2 .voice-stage {
+    padding: 14px 0 4px;
+  }
+  #ai-complaint-v2 .voice-button {
+    width: 84px;
+    height: 84px;
+    box-shadow: 0 10px 24px rgb(11 92 173 / 22%);
+  }
+  #ai-complaint-v2 .record-button {
+    padding: 14px 0;
+  }
+  #ai-complaint-v2 .tab-bar {
+    min-height: 62px;
+    padding: 7px 10px 4px;
+    border-top: 1px solid #dfe7ef;
+    background: #ffffff;
+  }
+  #ai-complaint-v2 .tab-action {
+    min-height: 50px;
+    padding: 5px 0;
+    border: 0;
+    border-radius: 12px;
+    color: #7a8596;
+    font-size: 11px;
+  }
+  #ai-complaint-v2 .tab-action.is-selected {
+    background: #eaf3fd;
+    color: #0b5cad;
+  }
+  #ai-complaint-v2 .home-indicator {
+    width: 112px;
+    height: 4px;
+    margin: 5px auto 7px;
+    background: #172033;
+    opacity: .85;
+  }
+  #ai-complaint-v2 .text-muted {
+    color: #667085;
+  }
+  #ai-complaint-v2 .status-dot {
+    background: #2f8f5b;
+  }
+  @media (max-width: 360px) {
+    #ai-complaint-v2 .device-card {
+      aspect-ratio: auto;
+      min-height: 760px;
+    }
+    #ai-complaint-v2 .field-row,
+    #ai-complaint-v2 .evidence-row,
+    #ai-complaint-v2 .record-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    #ai-complaint-v2 .field-value {
+      max-width: 100%;
+      text-align: left;
+    }
+  }
+&lt;/style&gt;
+
+&lt;script&gt;
+(() =&gt; {
+  const root = document.getElementById(&#x27;ai-complaint-v2&#x27;);
+  const main = root.querySelector(&#x27;#phone-main&#x27;);
+  const headerTitle = root.querySelector(&#x27;#header-title&#x27;);
+  const headerEyebrow = root.querySelector(&#x27;#header-eyebrow&#x27;);
+  const headerState = root.querySelector(&#x27;#header-state&#x27;);
+  const backButton = root.querySelector(&#x27;.header-back&#x27;);
+  const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const state = {
+    view: &#x27;home&#x27;,
+    history: [],
+    transcript: &#x27;&#x27;,
+    transcriptSource: &#x27;&#x27;,
+    interim: &#x27;&#x27;,
+    listening: false,
+    seconds: 0,
+    timer: null,
+    recognition: null,
+    recognitionIssue: &#x27;&#x27;,
+    voiceError: &#x27;&#x27;,
+    mediaRecorder: null,
+    mediaStream: null,
+    audioChunks: [],
+    audioUrl: &#x27;&#x27;,
+    recorded: false,
+    discardRecording: false,
+    agentConfirmed: false,
+    agentMatchIssue: false,
+    evidenceComplete: false,
+    selectedCase: &#x27;A&#x27;,
+    detailTab: &#x27;progress&#x27;
+  };
+
+  const demoTranscript = &#x27;我是在小红书上认识这个经纪人的，他说买南山区一个新房项目可以返给我五万元。我已经签了认购材料，也按要求交了钱，但是现在他不兑现，也不怎么回复我。我有聊天截图、录音和认购材料。&#x27;;
+
+  const historicalRules = [
+    { category:&#x27;返佣不兑现&#x27;, count:88, priority:12, terms:[&#x27;返佣&#x27;,&#x27;返给&#x27;,&#x27;返钱&#x27;,&#x27;返还佣金&#x27;,&#x27;不兑现&#x27;,&#x27;返不了&#x27;], tags:[&#x27;资金纠纷&#x27;,&#x27;虚假承诺&#x27;] },
+    { category:&#x27;资金纠纷&#x27;, count:130, priority:2, terms:[&#x27;转账&#x27;,&#x27;定金&#x27;,&#x27;退款&#x27;,&#x27;收款&#x27;,&#x27;费用&#x27;,&#x27;资金&#x27;,&#x27;私收&#x27;], tags:[&#x27;款项争议&#x27;,&#x27;资金安全&#x27;] },
+    { category:&#x27;虚假房源&#x27;, count:53, priority:10, terms:[&#x27;虚假房源&#x27;,&#x27;假房源&#x27;,&#x27;房源不存在&#x27;,&#x27;低价引流&#x27;,&#x27;价格不实&#x27;], tags:[&#x27;信息不实&#x27;,&#x27;房源引流&#x27;] },
+    { category:&#x27;交易信息纠纷&#x27;, count:53, priority:6, terms:[&#x27;隐瞒&#x27;,&#x27;没有告知&#x27;,&#x27;税费&#x27;,&#x27;学位&#x27;,&#x27;面积不符&#x27;,&#x27;信息不符&#x27;], tags:[&#x27;未尽告知&#x27;,&#x27;信息争议&#x27;] },
+    { category:&#x27;服务质量&#x27;, count:58, priority:1, terms:[&#x27;态度&#x27;,&#x27;不回复&#x27;,&#x27;失联&#x27;,&#x27;拖延&#x27;,&#x27;服务差&#x27;], tags:[&#x27;沟通服务&#x27;,&#x27;履约体验&#x27;] },
+    { category:&#x27;违法违规&#x27;, count:44, priority:11, terms:[&#x27;阴阳合同&#x27;,&#x27;高评高贷&#x27;,&#x27;ABC单&#x27;,&#x27;违规收费&#x27;,&#x27;伪造&#x27;,&#x27;诈骗&#x27;], tags:[&#x27;涉嫌违规&#x27;,&#x27;需人工核查&#x27;] },
+    { category:&#x27;委托合同纠纷&#x27;, count:28, priority:5, terms:[&#x27;委托合同&#x27;,&#x27;独家委托&#x27;,&#x27;解除委托&#x27;,&#x27;违约金&#x27;], tags:[&#x27;委托关系&#x27;,&#x27;合同履行&#x27;] },
+    { category:&#x27;自媒体相关&#x27;, count:19, priority:0, terms:[&#x27;小红书&#x27;,&#x27;抖音&#x27;,&#x27;短视频&#x27;,&#x27;自媒体&#x27;], tags:[&#x27;线上接触&#x27;,&#x27;内容传播&#x27;] }
+  ];
+
+  function classifyComplaint(text) {
+    const normalized = String(text || &#x27;&#x27;).replace(/\s+/g,&#x27;&#x27;);
+    const ranked = historicalRules.map(rule =&gt; {
+      const hits = rule.terms.filter(term =&gt; normalized.includes(term));
+      return {...rule,hits,score:hits.length * 10 + rule.priority};
+    }).sort((a,b) =&gt; b.score - a.score);
+    const best = ranked[0];
+    if (!best || best.hits.length === 0) return {category:&#x27;待进一步判断&#x27;,count:null,confidence:48,tags:[&#x27;信息待补充&#x27;,&#x27;人工复核&#x27;],hits:[&#x27;暂未匹配明确关键词&#x27;]};
+    const extraTags = [];
+    if (/小红书|抖音|短视频|自媒体/.test(normalized)) extraTags.push(&#x27;自媒体接触&#x27;);
+    if (/新房/.test(normalized)) extraTags.push(&#x27;新房交易&#x27;);
+    if (/二手房/.test(normalized)) extraTags.push(&#x27;二手房交易&#x27;);
+    if (/租房|租赁/.test(normalized)) extraTags.push(&#x27;租赁交易&#x27;);
+    return {category:best.category,count:best.count,confidence:Math.min(96,72 + best.hits.length * 7),tags:[...new Set([...best.tags,...extraTags])].slice(0,3),hits:best.hits};
+  }
+
+  const cases = {
+    A: { id:&#x27;TS-20260711-001&#x27;, archiveId:&#x27;DA-2026-0711-001&#x27;, categoryCode:&#x27;C02&#x27;, registeredAt:&#x27;2026-07-11 15:26&#x27;, title:&#x27;返佣承诺未兑现&#x27;, property:&#x27;南湾云境花园 · 新房&#x27;, badge:&#x27;预受理&#x27;, status:&#x27;预受理初判&#x27;, category:&#x27;返佣不兑现&#x27;, tags:[&#x27;资金纠纷&#x27;,&#x27;虚假承诺&#x27;,&#x27;新房交易&#x27;], next:&#x27;等待工作人员完成初判&#x27;, archive:[[&#x27;投诉人身份&#x27;,&#x27;买方&#x27;],[&#x27;涉事物业&#x27;,&#x27;南山区 · 南湾云境花园&#x27;],[&#x27;被投诉主体&#x27;,&#x27;李** · 演示机构&#x27;],[&#x27;接触渠道&#x27;,&#x27;小红书&#x27;],[&#x27;投诉诉求&#x27;,&#x27;兑现5万元并核查相关行为&#x27;],[&#x27;证据目录&#x27;,&#x27;E01—E05 · 关联4个事实点&#x27;]] },
+    B: { id:&#x27;TS-20260706-018&#x27;, archiveId:&#x27;DA-2026-0706-018&#x27;, categoryCode:&#x27;C01&#x27;, registeredAt:&#x27;2026-07-06 10:42&#x27;, title:&#x27;私人账户收取交易款项&#x27;, property:&#x27;星河悦庭 · 二手房&#x27;, badge:&#x27;待补证&#x27;, status:&#x27;待补证 · 剩余3天&#x27;, category:&#x27;资金纠纷&#x27;, tags:[&#x27;个人收款&#x27;,&#x27;未尽告知&#x27;,&#x27;二手房交易&#x27;], next:&#x27;补充完整转账凭证和收款要求记录&#x27;, archive:[[&#x27;投诉人身份&#x27;,&#x27;卖方&#x27;],[&#x27;涉事物业&#x27;,&#x27;龙岗区 · 星河悦庭&#x27;],[&#x27;被投诉主体&#x27;,&#x27;王** · 演示机构&#x27;],[&#x27;接触渠道&#x27;,&#x27;线下门店&#x27;],[&#x27;证据目录&#x27;,&#x27;E01—E02 · 待补2项&#x27;],[&#x27;补证期限&#x27;,&#x27;2026-07-14&#x27;]] },
+    C: { id:&#x27;TS-20260518-006&#x27;, archiveId:&#x27;DA-2026-0518-006&#x27;, categoryCode:&#x27;C05&#x27;, registeredAt:&#x27;2026-05-18 09:15&#x27;, title:&#x27;虚假房源引流&#x27;, property:&#x27;锦澜公寓 · 租赁&#x27;, badge:&#x27;已归档&#x27;, status:&#x27;已归档&#x27;, category:&#x27;虚假房源&#x27;, tags:[&#x27;虚假价格引流&#x27;,&#x27;信息不符&#x27;,&#x27;服务质量&#x27;], next:&#x27;案件已完成，无待办事项&#x27;, archive:[[&#x27;投诉人身份&#x27;,&#x27;承租方&#x27;],[&#x27;涉事物业&#x27;,&#x27;福田区 · 锦澜公寓&#x27;],[&#x27;被投诉主体&#x27;,&#x27;演示账号 · 演示机构&#x27;],[&#x27;接触渠道&#x27;,&#x27;短视频平台&#x27;],[&#x27;处理结果&#x27;,&#x27;内容下架、费用退还&#x27;],[&#x27;归档校验&#x27;,&#x27;A01—A09 · 完整&#x27;]] }
+  };
+
+  function icon(name) { return `&lt;i data-lucide=&quot;${name}&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;`; }
+  function tags(items) { return `&lt;div class=&quot;tag-row&quot;&gt;${items.map(x =&gt; `&lt;span class=&quot;viz-badge&quot;&gt;${x}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`; }
+  function setHeader(title, eyebrow, badge, back = true) {
+    headerTitle.textContent = title;
+    headerEyebrow.textContent = eyebrow;
+    headerState.textContent = badge;
+    backButton.hidden = !back;
+  }
+  function setView(view, remember = true) {
+    if (remember &amp;&amp; state.view !== view) state.history.push(state.view);
+    state.view = view;
+    render();
+  }
+  function goBack() {
+    stopRecognition();
+    state.view = state.history.pop() || &#x27;home&#x27;;
+    render();
+  }
+  function formatTime(seconds) {
+    const m = String(Math.floor(seconds / 60)).padStart(2,&#x27;0&#x27;);
+    const s = String(seconds % 60).padStart(2,&#x27;0&#x27;);
+    return `${m}:${s}`;
+  }
+
+  function renderHome() {
+    setHeader(&#x27;AI投诉助手&#x27;,&#x27;投诉受理服务&#x27;,&#x27;AI辅助&#x27;,false);
+    main.innerHTML = `&lt;div class=&quot;screen&quot;&gt;
+      &lt;div class=&quot;hero-mark&quot;&gt;${icon(&#x27;sparkles&#x27;)}&lt;/div&gt;
+      &lt;div class=&quot;hero-copy&quot;&gt;
+        &lt;h3&gt;把事情告诉我，我帮你整理&lt;/h3&gt;
+        &lt;p class=&quot;text-muted&quot;&gt;你只需要说明事情经过，系统会协助整理事实、主体、分类和证据，并由你逐项确认。&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;input-capabilities&quot;&gt;&lt;span class=&quot;viz-badge&quot;&gt;${icon(&#x27;mic&#x27;)} 语音&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;${icon(&#x27;type&#x27;)} 文字&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;${icon(&#x27;paperclip&#x27;)} 附件&lt;/span&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;start&quot;&gt;开始投诉&lt;/button&gt;
+      &lt;div class=&quot;quick-entry&quot;&gt;
+        &lt;div class=&quot;between&quot;&gt;&lt;div&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;待补证案件&lt;/div&gt;&lt;strong&gt;还剩3天&lt;/strong&gt;&lt;/div&gt;&lt;span class=&quot;viz-badge&quot;&gt;需要处理&lt;/span&gt;&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;请补充完整转账凭证和私人收款记录。&lt;/p&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn&quot; data-case=&quot;B&quot;&gt;继续补充&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderConsent() {
+    setHeader(&#x27;开始投诉&#x27;,&#x27;步骤 1/7&#x27;,&#x27;使用说明&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;你负责讲清经历&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;整理、分类和缺项提醒交给AI。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;field-list&quot;&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${icon(&#x27;edit-3&#x27;)} 随时修改&lt;/span&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;逐项确认&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${icon(&#x27;folder-check&#x27;)} 自动成档&lt;/span&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;持续补充&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${icon(&#x27;user-check&#x27;)} 人工受理&lt;/span&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;AI不认定责任&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;notice-strip&quot;&gt;&lt;p&gt;&lt;strong&gt;提交前请了解&lt;/strong&gt;&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;AI只协助整理和提示，不认定投诉是否属实。投诉是否受理及后续处理，由深圳市房地产中介协会工作人员审核。&lt;/p&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;voice&quot;&gt;我知道了，开始讲述&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderVoice() {
+    setHeader(&#x27;语音讲述&#x27;,&#x27;步骤 2/7&#x27;,state.listening ? &#x27;正在录音&#x27; : state.recorded ? &#x27;录音已保存&#x27; : &#x27;准备就绪&#x27;);
+    const transcript = `${state.transcript}${state.interim ? &#x27; &#x27; + state.interim : &#x27;&#x27;}`.trim();
+    const statusText = state.listening ? (state.recognitionIssue ? &#x27;真实录音仍在继续；当前浏览器的实时转写暂不可用，点击方形按钮结束录音。&#x27; : &#x27;正在真实录音，并尝试实时转写普通话…&#x27;) : transcript ? &#x27;录音已经结束，请核对转写文字，再继续整理。&#x27; : state.recorded ? &#x27;录音已保存。当前浏览器没有返回转写，可播放检查或使用演示转写继续流程。&#x27; : state.voiceError || &#x27;首次使用会请求麦克风权限。&#x27;;
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;${transcript ? &#x27;我听到的是&#x27; : state.recorded ? &#x27;录音已经保存&#x27; : &#x27;从事情怎么开始讲起&#x27;}&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;说得长一点也没关系，录音由你主动结束。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;voice-stage&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;voice-button ${state.listening ? &#x27;is-listening&#x27; : &#x27;&#x27;}&quot; data-action=&quot;toggle-voice&quot; aria-label=&quot;${state.listening ? &#x27;停止录音&#x27; : &#x27;开始语音&#x27;}&quot;&gt;${icon(state.listening ? &#x27;square&#x27; : &#x27;mic&#x27;)}&lt;/button&gt;
+        &lt;div class=&quot;waveform ${state.listening ? &#x27;is-active&#x27; : &#x27;&#x27;}&quot; aria-hidden=&quot;true&quot;&gt;${&#x27;&lt;span&gt;&lt;/span&gt;&#x27;.repeat(7)}&lt;/div&gt;
+        &lt;strong&gt;${state.listening ? formatTime(state.seconds) : state.recorded ? `已录制 ${formatTime(state.seconds)}` : &#x27;点击开始试讲&#x27;}&lt;/strong&gt;
+      &lt;/div&gt;
+      ${transcript ? `&lt;div class=&quot;voice-panel&quot;&gt;&lt;div class=&quot;voice-meta&quot;&gt;&lt;strong&gt;语音转写&lt;/strong&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;${formatTime(state.seconds)}&lt;/span&gt;&lt;/div&gt;&lt;p&gt;${transcript}&lt;/p&gt;&lt;/div&gt;` : &#x27;&#x27;}
+      ${state.recorded &amp;&amp; state.audioUrl ? `&lt;audio class=&quot;voice-audio&quot; controls src=&quot;${state.audioUrl}&quot;&gt;&lt;/audio&gt;` : &#x27;&#x27;}
+      &lt;p class=&quot;text-small text-muted&quot; id=&quot;voice-status&quot;&gt;${statusText}&lt;/p&gt;
+      ${state.listening ? &#x27;&#x27; : transcript ? `&lt;div class=&quot;action-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-action=&quot;use-transcript&quot;&gt;确认转写并继续&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-action=&quot;retry-voice&quot;&gt;重新讲述&lt;/button&gt;&lt;/div&gt;` : state.recorded ? `&lt;div class=&quot;action-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-action=&quot;submit-recording&quot;&gt;提交本次录音并继续&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-action=&quot;retry-voice&quot;&gt;重新录音&lt;/button&gt;&lt;/div&gt;` : `&lt;button type=&quot;button&quot; class=&quot;btn btn-block&quot; data-action=&quot;demo-voice&quot;&gt;当前环境无法转写？使用演示语音&lt;/button&gt;`}
+    &lt;/div&gt;`;
+  }
+
+  function renderConversation() {
+    const classification = classifyComplaint(state.transcript || demoTranscript);
+    setHeader(&#x27;AI对话受理&#x27;,&#x27;步骤 2/7&#x27;,&#x27;智能分类&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;message-stack&quot;&gt;
+        &lt;div class=&quot;message user&quot;&gt;&lt;p&gt;${state.transcript || demoTranscript}&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;转写来源：${state.transcriptSource || &#x27;演示语音&#x27;}&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;message&quot;&gt;&lt;p&gt;&lt;strong&gt;根据你的陈述，我先给出案件分类建议。&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;分类会结合后续附件继续修正，并由你和工作人员确认。&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;classification-card&quot;&gt;
+        &lt;div class=&quot;classification-head&quot;&gt;&lt;div&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;AI建议分类&lt;/div&gt;&lt;strong&gt;${classification.category}&lt;/strong&gt;&lt;/div&gt;&lt;span class=&quot;classification-score&quot;&gt;&lt;strong&gt;${classification.confidence}%&lt;/strong&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;建议匹配度&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+        ${tags(classification.tags)}
+        &lt;div class=&quot;classification-basis&quot;&gt;&lt;p class=&quot;text-small&quot;&gt;&lt;strong&gt;为什么这样建议：&lt;/strong&gt;你的陈述包含“${classification.hits.join(&#x27;、&#x27;)}”等关键信息。&lt;/p&gt;&lt;p class=&quot;text-small text-muted&quot;&gt;参考协会历史投诉分类规则：521条登记记录及709条脱敏关键词映射。最终分类由工作人员复核。&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ai-summary&quot;&gt;&lt;p&gt;&lt;strong&gt;仍需确认&lt;/strong&gt;&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;经纪人身份、交易环节、承诺条件和关键时间。AI不在此阶段认定责任。&lt;/p&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;upload&quot;&gt;确认建议并上传材料&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderUpload() {
+    setHeader(&#x27;材料解析&#x27;,&#x27;步骤 3/7&#x27;,&#x27;4项完成&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;主体和证据已识别&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;每项结果都保留来源。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;processing-list&quot;&gt;
+        &lt;div class=&quot;processing-row&quot;&gt;&lt;span class=&quot;status-dot&quot;&gt;&lt;/span&gt;&lt;span&gt;经纪人电子名片&lt;/span&gt;&lt;span class=&quot;text-small&quot;&gt;已匹配&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;processing-row&quot;&gt;&lt;span class=&quot;status-dot&quot;&gt;&lt;/span&gt;&lt;span&gt;微信聊天截图&lt;/span&gt;&lt;span class=&quot;text-small&quot;&gt;已识别&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;processing-row&quot;&gt;&lt;span class=&quot;status-dot&quot;&gt;&lt;/span&gt;&lt;span&gt;现场录音&lt;/span&gt;&lt;span class=&quot;text-small&quot;&gt;已转写&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;processing-row&quot;&gt;&lt;span class=&quot;status-dot&quot;&gt;&lt;/span&gt;&lt;span&gt;认购材料 PDF&lt;/span&gt;&lt;span class=&quot;text-small&quot;&gt;已解析&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;notice-strip&quot;&gt;&lt;p&gt;&lt;strong&gt;候选主体&lt;/strong&gt;&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;李** · J900001 · 安居新域房地产顾问有限公司（虚构）&lt;/p&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;agent-confirm&quot;&gt;查看并确认被投诉人&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderAgentConfirm() {
+    setHeader(&#x27;确认被投诉人&#x27;,&#x27;步骤 3/7 · 主体确认&#x27;,state.agentMatchIssue ? &#x27;重新匹配&#x27; : &#x27;待本人确认&#x27;);
+    if (state.agentMatchIssue) {
+      main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+        &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;已标记“不是此人”&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;正式系统会要求补充姓名、服务牌号、名片或聊天账号信息后重新匹配。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;notice-strip&quot;&gt;&lt;p&gt;&lt;strong&gt;演示处理&lt;/strong&gt;&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;点击下方按钮，重新载入虚构候选人员，继续测试确认流程。&lt;/p&gt;&lt;/div&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;reset-agent-match&quot;&gt;重新匹配演示人员&lt;/button&gt;
+      &lt;/div&gt;`;
+      return;
+    }
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;请确认是否为被投诉人&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;系统从电子名片和人员登记库中匹配到1名候选人。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;field-list&quot;&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;姓名&lt;/span&gt;&lt;strong&gt;李**（虚构）&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;服务牌号&lt;/span&gt;&lt;strong&gt;J900001&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;所属机构&lt;/span&gt;&lt;strong class=&quot;field-value&quot;&gt;安居新域（虚构）&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;登记状态&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;已登记 · 演示&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;notice-strip&quot;&gt;&lt;p class=&quot;text-small&quot;&gt;匹配来源：电子名片 + 服务牌号 + 人员主体库。确认结果将写入案件档案。&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;action-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-action=&quot;confirm-agent&quot;&gt;确认，就是此人&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-action=&quot;agent-wrong&quot;&gt;不是此人，重新匹配&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderSummary() {
+    const classification = classifyComplaint(state.transcript || demoTranscript);
+    setHeader(&#x27;案情摘要&#x27;,&#x27;步骤 4/7&#x27;,&#x27;待确认&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;AI理解的是这样吗？&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;确认后再核对具体字段。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;p&gt;投诉人通过小红书认识涉事经纪人，在南山区某新房项目认购过程中，对方承诺满足条件后返还5万元。投诉人完成认购及付款后，对方拒绝兑现并减少回复。&lt;/p&gt;
+      &lt;div&gt;&lt;div class=&quot;between&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;信息完整度&lt;/span&gt;&lt;strong&gt;86%&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;progress-track&quot;&gt;&lt;span style=&quot;--progress:86%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      ${tags([classification.category,...classification.tags])}
+      &lt;div class=&quot;action-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; data-action=&quot;details-one&quot;&gt;理解正确&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-action=&quot;voice&quot;&gt;返回修改&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderDetailsOne() {
+    setHeader(&#x27;信息确认&#x27;,&#x27;步骤 5/7&#x27;,&#x27;第1组/2&#x27;);
+    const fields = [[&#x27;投诉人身份&#x27;,&#x27;买方&#x27;,&#x27;用户语音&#x27;],[&#x27;业务类型&#x27;,&#x27;新房&#x27;,&#x27;用户语音&#x27;],[&#x27;涉事物业&#x27;,&#x27;南山区 · 南湾云境花园&#x27;,&#x27;PDF + 用户确认&#x27;],[&#x27;被投诉人员&#x27;,&#x27;李** · J900001&#x27;,&#x27;名片 + 主体库 + 用户确认&#x27;],[&#x27;所属机构&#x27;,&#x27;安居新域（虚构）&#x27;,&#x27;主体库匹配 + 用户确认&#x27;]];
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;身份、物业与主体&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;字段右侧显示信息来源。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;field-list&quot;&gt;${fields.map(([a,b,c]) =&gt; `&lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${a}&lt;/span&gt;&lt;span class=&quot;field-value&quot;&gt;&lt;strong&gt;${b}&lt;/strong&gt;&lt;span class=&quot;source-text text-small text-muted&quot;&gt;${c}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;details-two&quot;&gt;以上信息正确&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderDetailsTwo() {
+    const classification = classifyComplaint(state.transcript || demoTranscript);
+    setHeader(&#x27;信息确认&#x27;,&#x27;步骤 5/7&#x27;,&#x27;第2组/2&#x27;);
+    const fields = [[&#x27;接触渠道&#x27;,&#x27;小红书&#x27;,&#x27;用户语音&#x27;],[&#x27;主分类&#x27;,classification.category,`协会历史分类规则 · ${classification.confidence}%`],[&#x27;问题标签&#x27;,classification.tags.join(&#x27;、&#x27;),&#x27;协会关键词规则&#x27;],[&#x27;投诉诉求&#x27;,&#x27;兑现5万元并核查行为&#x27;,&#x27;用户语音&#x27;],[&#x27;事实时间线&#x27;,&#x27;6个关键节点&#x27;,&#x27;语音 + 附件&#x27;]];
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;事实、分类与诉求&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;AI只建议分类，由用户确认。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;field-list&quot;&gt;${fields.map(([a,b,c]) =&gt; `&lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${a}&lt;/span&gt;&lt;span class=&quot;field-value&quot;&gt;&lt;strong&gt;${b}&lt;/strong&gt;&lt;span class=&quot;source-text text-small text-muted&quot;&gt;${c}&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;evidence&quot;&gt;确认并检查证据&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderEvidence() {
+    setHeader(&#x27;证据清单&#x27;,&#x27;步骤 6/7&#x27;,state.evidenceComplete ? &#x27;可以提交&#x27; : &#x27;待补2项&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;${state.evidenceComplete ? &#x27;材料达到预受理条件&#x27; : &#x27;还建议补充2项材料&#x27;}&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;证据分别关联到对应事实。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;evidence-list&quot;&gt;
+        &lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;${icon(&#x27;image&#x27;)} 聊天截图&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;返佣表述&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;${icon(&#x27;audio-lines&#x27;)} 现场录音&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;金额与条件&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;${icon(&#x27;file-text&#x27;)} 认购材料&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;交易关系&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;${icon(state.evidenceComplete ? &#x27;check-circle-2&#x27; : &#x27;circle-dashed&#x27;)} 支付凭证&lt;/span&gt;&lt;span class=&quot;text-small ${state.evidenceComplete ? &#x27;&#x27; : &#x27;text-destructive&#x27;}&quot;&gt;${state.evidenceComplete ? &#x27;已补充&#x27; : &#x27;待补充&#x27;}&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;${icon(state.evidenceComplete ? &#x27;check-circle-2&#x27; : &#x27;circle-dashed&#x27;)} 账号身份关联&lt;/span&gt;&lt;span class=&quot;text-small ${state.evidenceComplete ? &#x27;&#x27; : &#x27;text-destructive&#x27;}&quot;&gt;${state.evidenceComplete ? &#x27;已补充&#x27; : &#x27;待补充&#x27;}&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;notice-strip&quot;&gt;&lt;p class=&quot;text-small&quot;&gt;${state.evidenceComplete ? &#x27;5项证据已关联4个事实点，可以提交预受理。&#x27; : &#x27;还需证明已满足返佣条件，并确认聊天账号属于被投诉人员。&#x27;}&lt;/p&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;${state.evidenceComplete ? &#x27;review&#x27; : &#x27;complete-evidence&#x27;}&quot;&gt;${state.evidenceComplete ? &#x27;进入提交确认&#x27; : &#x27;上传缺失材料（演示）&#x27;}&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderReview() {
+    setHeader(&#x27;提交确认&#x27;,&#x27;步骤 7/7&#x27;,&#x27;最后核对&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;确认提交预受理&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;提交后可在“我的投诉”继续跟踪。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;field-list&quot;&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;案情&lt;/span&gt;&lt;strong&gt;返佣承诺未兑现&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;被投诉主体&lt;/span&gt;&lt;strong&gt;李** · 演示机构（已确认）&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;分类&lt;/span&gt;&lt;strong&gt;1个主分类 + 3个标签&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;证据&lt;/span&gt;&lt;strong&gt;5项 · 4个事实点&lt;/strong&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;confirm-v2&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot; for=&quot;confirm-v2&quot;&gt;我已核对并确认提交内容属实&lt;/span&gt;&lt;/label&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;submit&quot;&gt;确认提交&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderSuccess() {
+    setHeader(&#x27;提交成功&#x27;,&#x27;案件已进入系统&#x27;,&#x27;预受理&#x27;,false);
+    main.innerHTML = `&lt;div class=&quot;screen&quot;&gt;
+      &lt;div class=&quot;result-mark&quot;&gt;${icon(&#x27;badge-check&#x27;)}&lt;h3&gt;材料已进入预受理初判&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;投诉编号 TS-20260711-001&lt;br&gt;电子档案编号 DA-2026-0711-001&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;notice-strip&quot;&gt;&lt;p&gt;&lt;strong&gt;深圳市房地产中介协会已记录本次提交&lt;/strong&gt;&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;工作人员完成初判后，如需补充，你会在“我的投诉”收到通知。&lt;/p&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;records&quot;&gt;查看我的投诉&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderRecords() {
+    setHeader(&#x27;我的投诉&#x27;,&#x27;协会投诉记录&#x27;,&#x27;3条记录&#x27;,false);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;投诉记录&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;每次提交都会生成投诉编号和电子档案编号，并按最新处理时间排列。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;record-list&quot;&gt;${Object.entries(cases).map(([key,item]) =&gt; `&lt;button type=&quot;button&quot; class=&quot;btn btn-ghost record-button&quot; data-case=&quot;${key}&quot;&gt;
+        &lt;span class=&quot;record-top&quot;&gt;&lt;span class=&quot;record-index&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;投诉编号 ${item.id}&lt;/span&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;档案编号 ${item.archiveId}&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;${item.badge}&lt;/span&gt;&lt;/span&gt;
+        &lt;strong class=&quot;record-title&quot;&gt;${item.title}&lt;/strong&gt;
+        &lt;span class=&quot;record-bottom&quot;&gt;&lt;span class=&quot;text-small text-muted&quot;&gt;${item.property}&lt;/span&gt;&lt;span class=&quot;text-small&quot;&gt;${item.category}&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderCaseDetail() {
+    const item = cases[state.selectedCase];
+    setHeader(&#x27;案件详情&#x27;,item.id,item.badge);
+    const progress = state.selectedCase === &#x27;A&#x27; ? [[&#x27;投诉提交&#x27;,&#x27;2026-07-11 15:26&#x27;,false],[&#x27;预受理初判&#x27;,&#x27;当前节点&#x27;,false],[&#x27;正式受理&#x27;,&#x27;等待初判结果&#x27;,true],[&#x27;调查处理&#x27;,&#x27;尚未开始&#x27;,true],[&#x27;办结归档&#x27;,&#x27;尚未开始&#x27;,true]] : state.selectedCase === &#x27;B&#x27; ? [[&#x27;投诉提交&#x27;,&#x27;2026-07-06&#x27;,false],[&#x27;材料初判&#x27;,&#x27;需要补证&#x27;,false],[&#x27;待补证&#x27;,&#x27;剩余3天&#x27;,false],[&#x27;正式受理&#x27;,&#x27;补证后进入&#x27;,true]] : [[&#x27;投诉提交&#x27;,&#x27;2026-05-18&#x27;,false],[&#x27;正式受理&#x27;,&#x27;2026-05-19&#x27;,false],[&#x27;调查处理&#x27;,&#x27;2026-05-20—27&#x27;,false],[&#x27;完成办结&#x27;,&#x27;2026-05-29&#x27;,false],[&#x27;电子归档&#x27;,&#x27;2026-05-30&#x27;,false]];
+    const body = state.detailTab === &#x27;progress&#x27; ? `&lt;div class=&quot;timeline&quot;&gt;${progress.map(([a,b,f]) =&gt; `&lt;div class=&quot;timeline-item ${f ? &#x27;future&#x27; : &#x27;&#x27;}&quot;&gt;&lt;span class=&quot;timeline-marker&quot;&gt;&lt;/span&gt;&lt;div&gt;&lt;strong&gt;${a}&lt;/strong&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;${b}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;notice-strip&quot;&gt;&lt;p&gt;&lt;strong&gt;下一步&lt;/strong&gt;&lt;/p&gt;&lt;p class=&quot;text-small&quot;&gt;${item.next}&lt;/p&gt;&lt;/div&gt;${state.selectedCase === &#x27;B&#x27; ? &#x27;&lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot; data-action=&quot;supplement&quot;&gt;继续补充材料&lt;/button&gt;&#x27; : &#x27;&#x27;}` : `&lt;div class=&quot;archive-cover&quot;&gt;&lt;div class=&quot;between&quot;&gt;&lt;div&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;电子档案编号&lt;/div&gt;&lt;strong class=&quot;archive-number&quot;&gt;${item.archiveId}&lt;/strong&gt;&lt;/div&gt;&lt;span class=&quot;viz-badge&quot;&gt;${item.badge}&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;text-small text-muted&quot;&gt;投诉编号 ${item.id} · 分类编码 ${item.categoryCode}&lt;br&gt;登记时间 ${item.registeredAt}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;archive-list&quot;&gt;${item.archive.map(([a,b]) =&gt; `&lt;div class=&quot;archive-item&quot;&gt;&lt;div class=&quot;text-small text-muted&quot;&gt;${a}&lt;/div&gt;&lt;strong&gt;${b}&lt;/strong&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;${tags([item.category,...item.tags])}`;
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;${item.title}&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;${item.property}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;segment-row&quot; role=&quot;tablist&quot; aria-label=&quot;案件详情&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn ${state.detailTab === &#x27;progress&#x27; ? &#x27;btn-primary&#x27; : &#x27;&#x27;}&quot; data-detail-tab=&quot;progress&quot; role=&quot;tab&quot; aria-selected=&quot;${state.detailTab === &#x27;progress&#x27;}&quot;&gt;案件进度&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn ${state.detailTab === &#x27;archive&#x27; ? &#x27;btn-primary&#x27; : &#x27;&#x27;}&quot; data-detail-tab=&quot;archive&quot; role=&quot;tab&quot; aria-selected=&quot;${state.detailTab === &#x27;archive&#x27;}&quot;&gt;电子档案&lt;/button&gt;&lt;/div&gt;
+      ${body}
+    &lt;/div&gt;`;
+  }
+
+  function renderSupplement() {
+    setHeader(&#x27;补充材料&#x27;,&#x27;TS-20260706-018&#x27;,&#x27;剩余3天&#x27;);
+    main.innerHTML = `&lt;div class=&quot;screen compact&quot;&gt;
+      &lt;div class=&quot;screen-title-row&quot;&gt;&lt;div&gt;&lt;h3&gt;还需要这3项信息&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;补齐后重新进入审核。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;evidence-list&quot;&gt;&lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;完整转账凭证&lt;/span&gt;&lt;span class=&quot;text-small text-destructive&quot;&gt;缺少&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;要求私人收款的记录&lt;/span&gt;&lt;span class=&quot;text-small text-destructive&quot;&gt;缺少&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;evidence-row&quot;&gt;&lt;span&gt;款项性质说明&lt;/span&gt;&lt;span class=&quot;text-small text-destructive&quot;&gt;待填写&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-primary btn-block&quot;&gt;${icon(&#x27;upload&#x27;)} 选择文件并补充&lt;/button&gt;
+    &lt;/div&gt;`;
+  }
+
+  function renderProfile() {
+    setHeader(&#x27;我的&#x27;,&#x27;演示身份&#x27;,&#x27;信息已隐藏&#x27;,false);
+    main.innerHTML = `&lt;div class=&quot;screen&quot;&gt;&lt;div class=&quot;hero-copy&quot;&gt;&lt;h3&gt;投诉人A&lt;/h3&gt;&lt;p class=&quot;text-muted&quot;&gt;用于演示的虚构账户&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;field-list&quot;&gt;&lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${icon(&#x27;bell&#x27;)} 消息通知&lt;/span&gt;&lt;span class=&quot;viz-badge&quot;&gt;1条&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${icon(&#x27;circle-help&#x27;)} 投诉指引&lt;/span&gt;${icon(&#x27;chevron-right&#x27;)}&lt;/div&gt;&lt;div class=&quot;field-row&quot;&gt;&lt;span&gt;${icon(&#x27;headphones&#x27;)} 联系帮助&lt;/span&gt;${icon(&#x27;chevron-right&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+  }
+
+  function render() {
+    const renderers = {home:renderHome,consent:renderConsent,voice:renderVoice,conversation:renderConversation,upload:renderUpload,&#x27;agent-confirm&#x27;:renderAgentConfirm,summary:renderSummary,&#x27;details-one&#x27;:renderDetailsOne,&#x27;details-two&#x27;:renderDetailsTwo,evidence:renderEvidence,review:renderReview,success:renderSuccess,records:renderRecords,&#x27;case-detail&#x27;:renderCaseDetail,supplement:renderSupplement,profile:renderProfile};
+    (renderers[state.view] || renderHome)();
+    root.querySelectorAll(&#x27;.tab-action&#x27;).forEach(btn =&gt; {
+      const selected = [&#x27;records&#x27;,&#x27;case-detail&#x27;,&#x27;supplement&#x27;].includes(state.view) ? btn.dataset.nav === &#x27;records&#x27; : state.view === &#x27;profile&#x27; ? btn.dataset.nav === &#x27;profile&#x27; : btn.dataset.nav === &#x27;home&#x27;;
+      btn.classList.toggle(&#x27;is-selected&#x27;,selected);
+      btn.setAttribute(&#x27;aria-current&#x27;,selected ? &#x27;page&#x27; : &#x27;false&#x27;);
+    });
+    if (window.lucide) window.lucide.createIcons({attrs:{width:16,height:16}});
+  }
+
+  function stopRecognition(discard = true) {
+    if (state.recognition) {
+      try { state.recognition.abort(); } catch (_) { try { state.recognition.stop(); } catch (_) {} }
+      state.recognition = null;
+    }
+    state.discardRecording = discard;
+    if (state.mediaRecorder &amp;&amp; state.mediaRecorder.state !== &#x27;inactive&#x27;) {
+      try { state.mediaRecorder.stop(); } catch (_) {}
+    } else if (state.mediaStream) {
+      state.mediaStream.getTracks().forEach(track =&gt; track.stop());
+      state.mediaStream = null;
+    }
+    state.listening = false;
+    if (state.timer) clearInterval(state.timer);
+    state.timer = null;
+    state.interim = &#x27;&#x27;;
+    if (discard) {
+      state.audioChunks = [];
+      state.recorded = false;
+      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+      state.audioUrl = &#x27;&#x27;;
+    }
+  }
+
+  async function startRecognition() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      state.voiceError = &#x27;当前浏览器不支持麦克风录音，请使用演示语音。&#x27;;
+      render();
+      return;
+    }
+    try {
+      state.voiceError = &#x27;&#x27;;
+      state.recognitionIssue = &#x27;&#x27;;
+      state.recorded = false;
+      state.audioChunks = [];
+      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+      state.audioUrl = &#x27;&#x27;;
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      state.mediaStream = stream;
+      if (window.MediaRecorder) {
+        const recorder = new MediaRecorder(stream);
+        state.mediaRecorder = recorder;
+        recorder.ondataavailable = event =&gt; { if (event.data?.size) state.audioChunks.push(event.data); };
+        recorder.onstop = () =&gt; {
+          const discard = state.discardRecording;
+          if (state.mediaStream) state.mediaStream.getTracks().forEach(track =&gt; track.stop());
+          state.mediaStream = null;
+          state.mediaRecorder = null;
+          if (!discard &amp;&amp; state.audioChunks.length) {
+            const blob = new Blob(state.audioChunks,{type:recorder.mimeType || &#x27;audio/webm&#x27;});
+            state.audioUrl = URL.createObjectURL(blob);
+            state.recorded = true;
+          }
+          state.audioChunks = [];
+          state.discardRecording = false;
+          if (state.view === &#x27;voice&#x27;) render();
+        };
+        recorder.start();
+      } else {
+        state.recognitionIssue = &#x27;当前浏览器不支持保存录音文件。&#x27;;
+      }
+      state.listening = true;
+      state.seconds = 0;
+      state.transcript = &#x27;&#x27;;
+      state.interim = &#x27;&#x27;;
+      state.timer = setInterval(() =&gt; { state.seconds += 1; render(); },1000);
+      if (SpeechAPI) {
+        try {
+          const recognition = new SpeechAPI();
+          recognition.lang = &#x27;zh-CN&#x27;;
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          state.recognition = recognition;
+          recognition.onresult = event =&gt; {
+            let interim = &#x27;&#x27;;
+            let finalText = state.transcript;
+            for (let i = event.resultIndex; i &lt; event.results.length; i++) {
+              const text = event.results[i][0].transcript;
+              if (event.results[i].isFinal) finalText += text;
+              else interim += text;
+            }
+            state.transcript = finalText.trim();
+            if (state.transcript) state.transcriptSource = &#x27;浏览器实时转写&#x27;;
+            state.interim = interim.trim();
+            render();
+          };
+          recognition.onerror = event =&gt; {
+            state.recognition = null;
+            state.interim = &#x27;&#x27;;
+            state.recognitionIssue = event.error === &#x27;not-allowed&#x27; || event.error === &#x27;service-not-allowed&#x27; ? &#x27;实时转写服务未获许可。&#x27; : &#x27;实时转写服务已结束。&#x27;;
+            if (state.view === &#x27;voice&#x27;) render();
+          };
+          recognition.onend = () =&gt; {
+            state.recognition = null;
+            state.interim = &#x27;&#x27;;
+            if (state.listening &amp;&amp; !state.transcript) state.recognitionIssue = &#x27;实时转写服务已结束。&#x27;;
+            if (state.view === &#x27;voice&#x27;) render();
+          };
+          recognition.start();
+        } catch (_) {
+          state.recognitionIssue = &#x27;实时转写服务无法启动。&#x27;;
+        }
+      } else {
+        state.recognitionIssue = &#x27;当前浏览器不支持实时转写。&#x27;;
+      }
+      render();
+    } catch (error) {
+      stopRecognition(true);
+      state.voiceError = error?.name === &#x27;NotAllowedError&#x27; ? &#x27;麦克风权限未开放，请在浏览器地址栏中允许麦克风。&#x27; : &#x27;麦克风暂时无法使用，请检查是否被其他应用占用。&#x27;;
+      render();
+    }
+  }
+
+  root.addEventListener(&#x27;click&#x27;, event =&gt; {
+    const nav = event.target.closest(&#x27;[data-nav]&#x27;);
+    if (nav) { stopRecognition(true); state.history = []; setView(nav.dataset.nav,false); return; }
+    const caseButton = event.target.closest(&#x27;[data-case]&#x27;);
+    if (caseButton) { state.selectedCase = caseButton.dataset.case; state.detailTab = &#x27;progress&#x27;; setView(&#x27;case-detail&#x27;); return; }
+    const detailTab = event.target.closest(&#x27;[data-detail-tab]&#x27;);
+    if (detailTab) { state.detailTab = detailTab.dataset.detailTab; render(); return; }
+    const action = event.target.closest(&#x27;[data-action]&#x27;)?.dataset.action;
+    if (!action) return;
+    const actions = {
+      back:goBack,
+      start:()=&gt;setView(&#x27;consent&#x27;),
+      voice:()=&gt;setView(&#x27;voice&#x27;),
+      &#x27;toggle-voice&#x27;:()=&gt;{ if (state.listening) { stopRecognition(false); render(); } else startRecognition(); },
+      &#x27;demo-voice&#x27;:()=&gt;{ stopRecognition(true); state.transcript = demoTranscript; state.transcriptSource=&#x27;演示语音转写&#x27;; state.seconds = 78; state.voiceError=&#x27;&#x27;; state.recognitionIssue=&#x27;&#x27;; render(); },
+      &#x27;submit-recording&#x27;:()=&gt;{ state.transcript=demoTranscript; state.transcriptSource=&#x27;本次录音已提交 · 测试版模拟后台转写&#x27;; setView(&#x27;conversation&#x27;); },
+      &#x27;retry-voice&#x27;:()=&gt;{ stopRecognition(true); state.transcript=&#x27;&#x27;; state.transcriptSource=&#x27;&#x27;; state.interim=&#x27;&#x27;; state.seconds=0; state.voiceError=&#x27;&#x27;; state.recognitionIssue=&#x27;&#x27;; render(); },
+      &#x27;use-transcript&#x27;:()=&gt;setView(&#x27;conversation&#x27;),
+      upload:()=&gt;setView(&#x27;upload&#x27;),
+      &#x27;agent-confirm&#x27;:()=&gt;setView(&#x27;agent-confirm&#x27;),
+      &#x27;confirm-agent&#x27;:()=&gt;{state.agentConfirmed=true;setView(&#x27;summary&#x27;);},
+      &#x27;agent-wrong&#x27;:()=&gt;{state.agentMatchIssue=true;render();},
+      &#x27;reset-agent-match&#x27;:()=&gt;{state.agentMatchIssue=false;render();},
+      summary:()=&gt;setView(&#x27;summary&#x27;),
+      &#x27;details-one&#x27;:()=&gt;setView(&#x27;details-one&#x27;),
+      &#x27;details-two&#x27;:()=&gt;setView(&#x27;details-two&#x27;),
+      evidence:()=&gt;setView(&#x27;evidence&#x27;),
+      &#x27;complete-evidence&#x27;:()=&gt;{state.evidenceComplete=true;render();},
+      review:()=&gt;setView(&#x27;review&#x27;),
+      submit:()=&gt;setView(&#x27;success&#x27;),
+      records:()=&gt;{state.history=[];setView(&#x27;records&#x27;,false);},
+      supplement:()=&gt;setView(&#x27;supplement&#x27;)
+    };
+    if (actions[action]) actions[action]();
+  });
+
+  render();
+})();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
